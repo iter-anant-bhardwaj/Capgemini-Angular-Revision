@@ -1,0 +1,133 @@
+<div class="dashboard">
+
+  <!-- Topbar -->
+
+  <header class="topbar">
+    <div class="brand">
+      <h2>APEX Admin</h2>
+    </div>
+
+    <div class="user-section" *ngIf="user$ | async as user">
+
+      <div>
+        <h4>{{user.name}}</h4>
+        <small>Administrator</small>
+      </div>
+
+      <img [src]="user.avatar">
+
+      <button (click)="onLogout()">
+        Logout
+      </button>
+
+    </div>
+  </header>
+
+  <main *ngIf="user$ | async as user">
+
+    <!-- Welcome -->
+
+    <section class="welcome">
+
+      <h1>
+        Welcome back,
+        {{user.name}}
+      </h1>
+
+      <p>
+        Monitor users, sessions and security activity.
+      </p>
+
+    </section>
+
+    <!-- Stats -->
+
+    <section class="stats">
+
+      <div class="stat-card" *ngFor="let metric of metrics">
+
+        <small>{{metric.title}}</small>
+
+        <h2>{{metric.value}}</h2>
+
+        <span>{{metric.trend}}</span>
+
+      </div>
+
+    </section>
+
+    <!-- Content -->
+
+    <section class="content">
+
+      <!-- Profile -->
+
+      <div class="card">
+
+        <h3>Profile</h3>
+
+        <img
+          [src]="user.avatar"
+          class="profile-img"
+        >
+
+        <h2>{{user.name}}</h2>
+
+        <p>{{user.email}}</p>
+
+        <hr>
+
+        <div class="info">
+
+          <span>Role</span>
+
+          <strong>{{user.role}}</strong>
+
+        </div>
+
+        <div class="info">
+
+          <span>Access</span>
+
+          <strong>Full Access</strong>
+
+        </div>
+
+      </div>
+
+      <!-- Logs -->
+
+      <div class="card">
+
+        <h3>Recent Activity</h3>
+
+        <div
+          class="log"
+          *ngFor="let log of securityLogs"
+        >
+
+          <div>
+
+            <strong>
+              {{log.event}}
+            </strong>
+
+            <small>
+              {{log.time}}
+            </small>
+
+          </div>
+
+          <span>
+            {{log.level}}
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>

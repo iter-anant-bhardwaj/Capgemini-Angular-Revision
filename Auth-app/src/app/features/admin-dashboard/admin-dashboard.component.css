@@ -1,0 +1,179 @@
+*{
+    box-sizing:border-box;
+}
+
+.dashboard{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+/* Top */
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:40px;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 5px 20px rgba(0,0,0,.06);
+}
+
+.brand h2{
+    margin:0;
+}
+
+.user-section{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.user-section img{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+}
+
+.user-section button{
+    padding:10px 18px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* Welcome */
+
+.welcome{
+    margin-bottom:30px;
+}
+
+.welcome h1{
+    margin-bottom:10px;
+    font-size:36px;
+}
+
+.welcome p{
+    color:#777;
+}
+
+/* Stats */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.stat-card{
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.stat-card small{
+    color:#888;
+}
+
+.stat-card h2{
+    margin:10px 0;
+    font-size:30px;
+}
+
+.stat-card span{
+    color:#16a34a;
+    font-weight:600;
+}
+
+/* Main */
+
+.content{
+    display:grid;
+    grid-template-columns:320px 1fr;
+    gap:25px;
+}
+
+.card{
+    border-radius:14px;
+    padding:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+.profile-img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    display:block;
+    margin:20px auto;
+}
+
+.card h2{
+    text-align:center;
+}
+
+.card p{
+    text-align:center;
+    color:#666;
+}
+
+hr{
+    margin:20px 0;
+    border:none;
+    border-top:1px solid #eee;
+}
+
+.info{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+.log{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+}
+
+.log:last-child{
+    border:none;
+}
+
+.log strong{
+    display:block;
+}
+
+.log small{
+    color:#888;
+}
+
+.log span{
+    background:#eff6ff;
+    color:#2563eb;
+    padding:5px 10px;
+    border-radius:6px;
+    text-transform:capitalize;
+    font-size:13px;
+}
+
+@media(max-width:768px){
+
+    .topbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .content{
+        grid-template-columns:1fr;
+    }
+
+    .welcome h1{
+        font-size:28px;
+    }
+
+}

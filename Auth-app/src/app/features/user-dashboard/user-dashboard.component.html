@@ -1,0 +1,152 @@
+<div class="dashboard">
+
+  <!-- Header -->
+
+  <header class="topbar">
+
+    <div class="brand">
+      <h2>APEX Portal</h2>
+    </div>
+
+    <div class="user-box" *ngIf="user$ | async as user">
+
+      <div>
+        <h4>{{user.name}}</h4>
+        <small>Customer</small>
+      </div>
+
+      <img [src]="user.avatar">
+
+      <button (click)="onLogout()">
+        Logout
+      </button>
+
+    </div>
+
+  </header>
+
+  <main *ngIf="user$ | async as user">
+
+    <!-- Welcome -->
+
+    <section class="welcome">
+
+      <h1>
+        Welcome back,
+        {{user.name}}
+      </h1>
+
+      <p>
+        View your profile, saved products and recent account activity.
+      </p>
+
+    </section>
+
+    <!-- Content -->
+
+    <section class="content">
+
+      <!-- Profile -->
+
+      <div class="card">
+
+        <img
+          [src]="user.avatar"
+          class="profile-image"
+        >
+
+        <h2>{{user.name}}</h2>
+
+        <p>{{user.email}}</p>
+
+        <hr>
+
+        <div class="info-row">
+
+          <span>Account</span>
+
+          <strong>Customer</strong>
+
+        </div>
+
+        <div class="info-row">
+
+          <span>Role</span>
+
+          <strong>{{user.role}}</strong>
+
+        </div>
+
+      </div>
+
+      <!-- Right Side -->
+
+      <div class="right-section">
+
+        <!-- Wishlist -->
+
+        <div class="card">
+
+          <h3>Saved Items</h3>
+
+          <div
+            class="item"
+            *ngFor="let item of savedItems"
+          >
+
+            <img [src]="item.image">
+
+            <div>
+
+              <strong>
+                {{item.name}}
+              </strong>
+
+              <small>
+                {{item.price}}
+              </small>
+
+            </div>
+
+            <button>
+              View
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- Activity -->
+
+        <div class="card">
+
+          <h3>Recent Activity</h3>
+
+          <div
+            class="activity"
+            *ngFor="let act of recentActivities"
+          >
+
+            <div>
+
+              <strong>
+                {{act.action}}
+              </strong>
+
+              <small>
+                {{act.date}}
+              </small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
